@@ -17,7 +17,8 @@ MAIL_USERNAME=tu-cuenta@gmail.com
 MAIL_PASSWORD=tu-contraseña-de-aplicacion
 MAIL_FROM_ADDRESS=tu-cuenta@gmail.com
 MAIL_FROM_NAME="Book&Cut"
-FRONTEND_URL=http://localhost:5173
+FRONTEND_URL=https://book-cut.github.io
+FRONTEND_PATH=/DIST-FRONT
 ```
 
 Para Gmail, usa una contraseña de aplicación con verificación en dos pasos. Guarda las credenciales únicamente en `.env`, que no debe subirse al repositorio. Después de cambiarlas, ejecuta `php artisan config:clear`.
