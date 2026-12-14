@@ -189,7 +189,7 @@ class ProcesarConfirmacionesCitas extends Command
             return;
         }
 
-        $enlace = rtrim(config('app.frontend_url'), '/').'/confirmar-cita?token='.$aviso['tokenConfirmacion'];
+        $enlace = rtrim(config('app.frontend_url'), '/').'/#/confirmar-cita?token='.$aviso['tokenConfirmacion'];
 
         try {
             Mail::send(
@@ -297,7 +297,7 @@ class ProcesarConfirmacionesCitas extends Command
                     'nombreCliente' => $aviso['nombre'],
                     'fecha' => $aviso['fecha'],
                     'hora' => $aviso['hora'],
-                    'enlaceReservas' => rtrim(config('app.frontend_url'), '/').'/',
+                    'enlaceReservas' => rtrim(config('app.frontend_url'), '/').'/#/',
                 ],
                 fn ($mensaje) => $mensaje->to($aviso['correo'])->subject('Tu cita de Book&Cut fue cancelada'),
             );

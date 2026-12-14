@@ -126,7 +126,7 @@ class AutenticacionController extends Controller
                 ['token' => Hash::make($token), 'created_at' => now()]
             );
 
-            $url = rtrim(config('app.frontend_url'), '/').'/restablecer?token='.$token.'&correo='.urlencode($user->correo);
+            $url = rtrim(config('app.frontend_url'), '/').'/#/restablecer?token='.$token.'&correo='.urlencode($user->correo);
 
             Mail::raw("Hola {$user->Nombre},\n\nRestablece tu contraseña aquí (válido 60 min):\n$url\n\nSi no fuiste tú, ignora este correo.", function ($m) use ($user) {
                 $m->to($user->correo)->subject('Restablecer contraseña - Book&Cut');
